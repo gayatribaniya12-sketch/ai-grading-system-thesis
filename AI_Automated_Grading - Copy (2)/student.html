@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1.0"
+>
+
+<title>
+Student Portal - AI Automated Grading
+</title>
+
+<style>
+
+*{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#172033
+}
+
+.top{
+background:
+linear-gradient(135deg,#173b78,#2563a6);
+color:white;
+padding:22px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.brand h1{
+margin:0;
+font-size:23px
+}
+
+.brand p{
+margin:5px 0 0;
+opacity:.85;
+font-size:13px
+}
+
+.top a{
+color:white;
+text-decoration:none;
+border:1px solid rgba(255,255,255,.4);
+padding:9px 14px;
+border-radius:9px
+}
+
+.layout{
+max-width:1200px;
+margin:28px auto;
+padding:0 20px
+}
+
+.welcome{
+background:
+linear-gradient(135deg,#2456b8,#3679df);
+color:white;
+padding:30px;
+border-radius:18px;
+margin-bottom:22px
+}
+
+.welcome h2{
+margin:0 0 8px;
+font-size:28px
+}
+
+.welcome p{
+margin:0;
+opacity:.9
+}
+
+.card{
+background:white;
+border:1px solid #e4e9f0;
+border-radius:17px;
+box-shadow:0 6px 22px rgba(20,40,70,.07);
+padding:26px;
+margin-bottom:20px
+}
+
+.card h2{
+margin:0 0 8px
+}
+
+.muted{
+color:#667085;
+line-height:1.6
+}
+
+.form-group{
+margin-top:18px
+}
+
+.form-group label{
+display:block;
+font-weight:bold;
+margin-bottom:8px
+}
+
+.input{
+width:100%;
+padding:13px;
+border:1px solid #ccd6e3;
+border-radius:10px;
+font-size:15px
+}
+
+.input:focus{
+outline:none;
+border-color:#2563a6;
+box-shadow:0 0 0 3px rgba(37,99,166,.1)
+}
+
+.info-grid{
+display:grid;
+grid-template-columns:
+repeat(4,1fr);
+gap:12px;
+margin:20px 0
+}
+
+.info{
+background:#f7f9fc;
+padding:17px;
+border-radius:12px;
+border:1px solid #e6ebf2
+}
+
+.info strong{
+display:block;
+font-size:21px;
+color:#173b78;
+margin-top:5px
+}
+
+.instructions{
+background:#f8fafc;
+border:1px solid #e5eaf1;
+border-radius:12px;
+padding:18px;
+margin-top:20px
+}
+
+.instructions li{
+margin:10px 0;
+line-height:1.5
+}
+
+.btn{
+display:inline-block;
+border:0;
+background:#2563a6;
+color:white;
+padding:13px 24px;
+border-radius:10px;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+text-decoration:none;
+margin-top:18px
+}
+
+.btn:hover{
+background:#173b78
+}
+
+.btn-secondary{
+background:#eef2f7;
+color:#344054
+}
+
+.btn-secondary:hover{
+background:#e2e7ee
+}
+
+.footer{
+text-align:center;
+color:#7a8494;
+padding:10px 0 30px;
+font-size:13px
+}
+
+.exam-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:20px
+}
+
+.student-info{
+background:#edf5ff;
+padding:12px 16px;
+border-radius:10px;
+color:#173b78;
+font-weight:bold
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+line-height:1.5;
+margin:20px 0
+}
+
+.badge{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+background:#edf5ff;
+color:#2563a6;
+font-size:12px;
+font-weight:bold;
+margin-right:7px
+}
+
+.marks{
+display:inline-block;
+padding:6px 10px;
+border-radius:20px;
+background:#fff4df;
+color:#9a6700;
+font-size:12px;
+font-weight:bold
+}
+
+.option{
+padding:15px;
+border:1px solid #dce3ec;
+border-radius:10px;
+margin:10px 0
+}
+
+.option:hover{
+background:#f5f9ff;
+border-color:#2563a6
+}
+
+.option label{
+cursor:pointer;
+display:block
+}
+
+.option input{
+margin-right:10px
+}
+
+textarea{
+width:100%;
+padding:14px;
+border:1px solid #ccd6e3;
+border-radius:10px;
+resize:vertical;
+font-family:Arial;
+font-size:15px
+}
+
+.navigation{
+display:flex;
+justify-content:space-between;
+margin-top:22px
+}
+
+.hidden{
+display:none
+}
+
+@media(max-width:800px){
+
+.info-grid{
+grid-template-columns:
+repeat(2,1fr)
+}
+
+.exam-header{
+flex-direction:column;
+align-items:flex-start
+}
+
+}
+
+@media(max-width:500px){
+
+.info-grid{
+grid-template-columns:1fr
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="top">
+
+<div class="brand">
+
+<h1>
+AI Automated Grading System
+</h1>
+
+<p>
+Student Examination Portal
+</p>
+
+</div>
+
+<a href="{{ url_for('home') }}">
+Exit
+</a>
+
+</header>
+
+
+<div class="layout">
+
+
+<div class="welcome">
+
+<h2>
+Welcome to the Examination Portal
+</h2>
+
+<p>
+AI-powered evaluation for multiple-choice
+and open-ended questions.
+</p>
+
+</div>
+
+
+<!-- STUDENT INFORMATION -->
+
+<section class="card">
+
+<h2>
+Student Information
+</h2>
+
+<p class="muted">
+Enter your information before starting the examination.
+</p>
+
+
+<form method="GET"
+action="{{ url_for('student') }}">
+
+<div class="form-group">
+
+<label for="student_name">
+Student Name
+</label>
+
+<input
+class="input"
+type="text"
+id="student_name"
+name="student_name"
+placeholder="Enter your full name"
+value="{{ session.get('student_name','') }}"
+required
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label for="student_id">
+Student ID
+</label>
+
+<input
+class="input"
+type="text"
+id="student_id"
+name="student_id"
+placeholder="Enter your student ID"
+value="{{ session.get('student_id','') }}"
+required
+>
+
+</div>
+
+
+<div class="info-grid">
+
+<div class="info">
+
+Exam Questions
+
+<strong>
+26
+</strong>
+
+</div>
+
+
+<div class="info">
+
+Total Marks
+
+<strong>
+100
+</strong>
+
+</div>
+
+
+<div class="info">
+
+Question Groups
+
+<strong>
+4
+</strong>
+
+</div>
+
+
+<div class="info">
+
+Question Types
+
+<strong>
+2
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="instructions">
+
+<h3>
+Exam Instructions
+</h3>
+
+<ul>
+
+<li>
+Read each question carefully before answering.
+</li>
+
+<li>
+Group A contains multiple-choice questions.
+</li>
+
+<li>
+Groups B, C and D contain open-ended questions.
+</li>
+
+<li>
+Each question has its own maximum marks.
+</li>
+
+<li>
+Open-ended answers are evaluated using AI.
+</li>
+
+<li>
+Do not leave questions unanswered if you want to receive marks.
+</li>
+
+<li>
+Your final examination score is calculated out of 100.
+</li>
+
+<li>
+Reference answers and AI evaluation details are hidden from students.
+</li>
+
+</ul>
+
+</div>
+
+
+<button
+class="btn"
+type="submit"
+>
+
+Start Examination →
+
+</button>
+
+</form>
+
+</section>
+
+
+{% if request.args.get('student_name') %}
+
+
+<section class="card">
+
+<div class="exam-header">
+
+<div>
+
+<h2>
+Examination Started
+</h2>
+
+<p class="muted">
+Select a question below to begin answering.
+</p>
+
+</div>
+
+<div class="student-info">
+
+{{ request.args.get('student_name') }}
+
+</div>
+
+</div>
+
+
+<form method="GET">
+
+<input
+type="hidden"
+name="student_name"
+value="{{ request.args.get('student_name') }}"
+>
+
+<input
+type="hidden"
+name="student_id"
+value="{{ request.args.get('student_id') }}"
+>
+
+
+<label for="question_type">
+
+<strong>
+Question Type
+</strong>
+
+</label>
+
+
+<select
+class="input"
+name="question_type"
+onchange="this.form.submit()"
+>
+
+<option value="">
+Select Question Type
+</option>
+
+<option
+value="mcq"
+{% if question_type=="mcq" %}
+selected
+{% endif %}
+>
+
+Group A — Multiple Choice
+
+</option>
+
+<option
+value="open_ended"
+{% if question_type=="open_ended" %}
+selected
+{% endif %}
+>
+
+Groups B, C & D — Open-Ended
+
+</option>
+
+</select>
+
+</form>
+
+
+{% if question_type %}
+
+<form method="GET">
+
+<input
+type="hidden"
+name="student_name"
+value="{{ request.args.get('student_name') }}"
+>
+
+<input
+type="hidden"
+name="student_id"
+value="{{ request.args.get('student_id') }}"
+>
+
+<input
+type="hidden"
+name="question_type"
+value="{{ question_type }}"
+>
+
+
+<select
+class="input"
+name="question_id"
+onchange="this.form.submit()"
+style="margin-top:15px"
+>
+
+<option value="">
+Select Question
+</option>
+
+
+{% for q in questions %}
+
+{% if q.question_type==question_type %}
+
+<option
+value="{{ q.id }}"
+{% if selected_question
+and selected_question.id==q.id %}
+selected
+{% endif %}
+>
+
+Q{{ q.id }} —
+{{ q.question }}
+({{ q.marks|int }} marks)
+
+</option>
+
+{% endif %}
+
+{% endfor %}
+
+</select>
+
+</form>
+
+{% endif %}
+
+</section>
+
+
+{% if selected_question %}
+
+<section class="card">
+
+<div>
+
+<span class="badge">
+
+Group {{ selected_question.group }}
+
+</span>
+
+<span class="marks">
+
+{{ selected_question.marks|int }}
+marks
+
+</span>
+
+</div>
+
+
+<div class="question">
+
+Q{{ selected_question.id }}.
+{{ selected_question.question }}
+
+</div>
+
+
+{% if selected_question.question_type=="mcq" %}
+
+
+<form
+method="POST"
+action="{{ url_for('student_grade') }}"
+>
+
+<input
+type="hidden"
+name="question_id"
+value="{{ selected_question.id }}"
+>
+
+
+<div class="option">
+
+<label>
+
+<input
+type="radio"
+name="student_answer"
+value="{{ selected_question.option_a }}"
+required
+>
+
+A.
+{{ selected_question.option_a }}
+
+</label>
+
+</div>
+
+
+<div class="option">
+
+<label>
+
+<input
+type="radio"
+name="student_answer"
+value="{{ selected_question.option_b }}"
+>
+
+B.
+{{ selected_question.option_b }}
+
+</label>
+
+</div>
+
+
+<div class="option">
+
+<label>
+
+<input
+type="radio"
+name="student_answer"
+value="{{ selected_question.option_c }}"
+>
+
+C.
+{{ selected_question.option_c }}
+
+</label>
+
+</div>
+
+
+<div class="option">
+
+<label>
+
+<input
+type="radio"
+name="student_answer"
+value="{{ selected_question.option_d }}"
+>
+
+D.
+{{ selected_question.option_d }}
+
+</label>
+
+</div>
+
+
+<button
+class="btn"
+type="submit"
+>
+
+Submit Answer
+
+</button>
+
+</form>
+
+
+{% else %}
+
+
+<form
+method="POST"
+action="{{ url_for('student_grade') }}"
+>
+
+<input
+type="hidden"
+name="question_id"
+value="{{ selected_question.id }}"
+>
+
+
+<label>
+
+<strong>
+Your Answer
+</strong>
+
+</label>
+
+
+<textarea
+name="student_answer"
+rows="8"
+placeholder="Write your answer here..."
+required
+></textarea>
+
+
+<button
+class="btn"
+type="submit"
+>
+
+Submit for AI Evaluation
+
+</button>
+
+</form>
+
+{% endif %}
+
+</section>
+
+{% endif %}
+
+{% endif %}
+
+
+<div class="footer">
+
+AI Automated Grading System • Student Examination Portal
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>

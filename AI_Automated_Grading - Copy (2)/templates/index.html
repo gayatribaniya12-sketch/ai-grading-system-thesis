@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+AI Automated Grading System
+</title>
+
+<style>
+
+*{
+box-sizing:border-box
+}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#172033
+}
+
+.hero{
+
+background:
+linear-gradient(
+135deg,
+#173b78,
+#2563a6
+);
+
+color:white;
+
+padding:70px 20px;
+
+text-align:center
+}
+
+.hero h1{
+
+font-size:42px;
+
+margin:0 0 12px
+}
+
+.hero p{
+
+font-size:17px;
+
+opacity:.9;
+
+margin:0
+}
+
+.wrap{
+
+max-width:1000px;
+
+margin:-35px auto 50px;
+
+padding:0 20px
+}
+
+.roles{
+
+display:grid;
+
+grid-template-columns:
+1fr 1fr;
+
+gap:24px
+}
+
+.role{
+
+background:white;
+
+border-radius:20px;
+
+padding:35px;
+
+box-shadow:
+0 10px 30px
+rgba(20,40,70,.1);
+
+border:
+1px solid #e5eaf1
+}
+
+.role h2{
+
+margin:
+12px 0 8px
+}
+
+.role p{
+
+color:#667085;
+
+line-height:1.6
+}
+
+.icon{
+
+width:58px;
+
+height:58px;
+
+border-radius:16px;
+
+background:#eaf3ff;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:28px
+}
+
+.btn{
+
+display:inline-block;
+
+text-decoration:none;
+
+color:white;
+
+background:#2563a6;
+
+padding:13px 22px;
+
+border-radius:10px;
+
+font-weight:bold;
+
+margin-top:12px
+}
+
+.prof .icon{
+
+background:#f0ebff
+}
+
+.prof .btn{
+
+background:#6347c7
+}
+
+.features{
+
+margin-top:25px;
+
+background:white;
+
+border-radius:20px;
+
+padding:25px;
+
+box-shadow:
+0 8px 25px
+rgba(20,40,70,.07)
+}
+
+.features h3{
+
+margin-top:0
+}
+
+.features ul{
+
+margin:0;
+
+padding-left:22px;
+
+color:#667085;
+
+line-height:1.9
+}
+
+@media(max-width:700px){
+
+.roles{
+
+grid-template-columns:1fr
+}
+
+.hero h1{
+
+font-size:31px
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="hero">
+
+<h1>
+AI Automated Grading System
+</h1>
+
+<p>
+Smart evaluation • Fair assessment • Better learning
+</p>
+
+</div>
+
+
+<div class="wrap">
+
+
+<div class="roles">
+
+
+<div class="role">
+
+<div class="icon">
+🎓
+</div>
+
+<h2>
+Student Portal
+</h2>
+
+<p>
+Take exams, answer multiple-choice
+and open-ended questions, and receive
+AI-powered marks after submission.
+</p>
+
+<a
+class="btn"
+href="{{ url_for('student') }}"
+>
+Enter Student Portal →
+</a>
+
+</div>
+
+
+<div class="role prof">
+
+<div class="icon">
+👨‍🏫
+</div>
+
+<h2>
+Professor Portal
+</h2>
+
+<p>
+Manage the question bank, review
+student performance, inspect AI grading
+details, and view group-wise marks.
+</p>
+
+<a
+class="btn"
+href="{{ url_for('professor') }}"
+>
+Enter Professor Portal →
+</a>
+
+</div>
+
+
+</div>
+
+
+<div class="features">
+
+<h3>
+Exam Structure
+</h3>
+
+<ul>
+
+<li>
+Group A — 10 Multiple-Choice Questions × 2 marks = 20
+</li>
+
+<li>
+Group B — 5 Open-Ended Questions × 3 marks = 15
+</li>
+
+<li>
+Group C — 9 Open-Ended Questions × 5 marks = 45
+</li>
+
+<li>
+Group D — 2 Open-Ended Questions × 10 marks = 20
+</li>
+
+<li>
+<strong>
+Total = 100 marks
+</strong>
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Result | AI Automated Grading</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: linear-gradient(135deg, #173b78, #2563a6);
+            color: white;
+            padding: 22px 5%;
+        }
+
+        header h1 { margin: 0; font-size: 24px; }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #e4e9f0;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px rgba(20,40,70,.05);
+        }
+
+        .score {
+            text-align: center;
+            background: #edf5ff;
+            border-radius: 14px;
+            padding: 28px 15px;
+        }
+
+        .score h2 { margin-top: 0; }
+
+        .big-score {
+            color: #173b78;
+            font-size: 42px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .muted { color: #667085; line-height: 1.6; }
+
+        .warning {
+            background: #fff4df;
+            border: 1px solid #f0d18a;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .group-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .group {
+            background: #f7f9fc;
+            border: 1px solid #e6ebf2;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .group strong {
+            display: block;
+            color: #173b78;
+            font-size: 21px;
+            margin-top: 8px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e6ebf2;
+            vertical-align: top;
+        }
+
+        th { background: #f7f9fc; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 9px;
+            background: #2563a6;
+            color: white;
+            text-decoration: none;
+            margin: 6px 8px 0 0;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .secondary {
+            background: #eef2f7;
+            color: #344054;
+        }
+
+        @media (max-width: 700px) {
+            .group-grid { grid-template-columns: repeat(2, 1fr); }
+            .big-score { font-size: 34px; }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>AI Automated Grading System</h1>
+    <p>Student Examination Result</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Examination Result</h2>
+        <p><strong>Student Name:</strong> {{ student_name }}</p>
+        <p><strong>Student ID:</strong> {{ student_id }}</p>
+
+        <div class="score">
+            <h2>Your Current Score</h2>
+            <div class="big-score">
+                {{ total_awarded }} / {{ total_possible }}
+            </div>
+            <p>{{ percentage }}%</p>
+            <p class="muted">
+                {{ answered }} of {{ total_questions }} questions answered
+            </p>
+        </div>
+    </section>
+
+    {% if unanswered_questions %}
+    <div class="warning">
+        <strong>Examination incomplete</strong>
+        <p>
+            You still have {{ unanswered_questions|length }}
+            unanswered question(s). Your displayed score counts only
+            submitted answers; unanswered questions currently contribute
+            zero marks.
+        </p>
+        <p>
+            <strong>Unanswered question IDs:</strong>
+            {% for q in unanswered_questions %}
+                Q{{ q.id }}{% if not loop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+        <a class="btn" href="{{ url_for('student') }}">Return to Examination</a>
+    </div>
+    {% else %}
+    <section class="card">
+        <h2>All Questions Answered</h2>
+        <p>Your examination answers have been processed by the grading system.</p>
+    </section>
+    {% endif %}
+
+    <section class="card">
+        <h2>Group-wise Results</h2>
+
+        <div class="group-grid">
+            {% for name, data in group_results.items() %}
+            <div class="group">
+                <span>Group {{ name }}</span>
+                <strong>{{ data.awarded }} / {{ data.possible }}</strong>
+                <p class="muted">
+                    {{ data.answered }} / {{ data.total_questions }} answered
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Individual Question Results</h2>
+
+        {% if results %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Question</th>
+                        <th>Group</th>
+                        <th>AI Score</th>
+                        <th>Marks Awarded</th>
+                        <th>Maximum Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in results %}
+                    <tr>
+                        <td>Q{{ item.question_id }} — {{ item.question }}</td>
+                        <td>{{ item.group }}</td>
+                        <td>{{ item.ai_score }}%</td>
+                        <td>{{ item.awarded_marks }}</td>
+                        <td>{{ item.marks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No answers have been submitted yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Next Steps</h2>
+        <p class="muted">
+            AI scores are preliminary. The professor should review the
+            submitted answers and confirm the final grade.
+        </p>
+
+        <a class="btn" href="{{ url_for('professor') }}">
+            Professor Portal
+        </a>
+
+        <a class="btn secondary" href="{{ url_for('student') }}">
+            Return to Student Portal
+        </a>
+    </section>
+</main>
+</body>
+</html>

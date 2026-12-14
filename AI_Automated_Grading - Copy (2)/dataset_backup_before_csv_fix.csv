@@ -1,0 +1,28 @@
+id,group,question_type,question,reference_answer,student_answer,key_concepts,expected_score,marks,option_a,option_b,option_c,option_d
+1,B,open_ended,What is cloud computing?,Cloud computing provides computing resources over the internet.,,computing resources;internet;remote services,100,3,,,,
+2,B,open_ended,What is an algorithm?,An algorithm is a finite sequence of ordered steps used to solve a problem.,,finite steps;ordered instructions;problem solving,100,3,,,,
+3,B,open_ended,What is a database?,A database is an organized collection of data that can be stored accessed and managed.,,organized data;storage;retrieval,100,3,,,,
+4,B,open_ended,What is machine learning?,Machine learning enables computers to learn patterns from data and make predictions or decisions.,,data;patterns;learning;predictions,100,3,,,,
+5,B,open_ended,What is cybersecurity?,Cybersecurity protects systems networks and data from digital attacks and unauthorized access.,,protection;systems;data;attacks;unauthorized access,100,3,,,,
+6,C,open_ended,What is an operating system?,An operating system manages computer hardware and software resources and provides services to applications.,,hardware management;software resources;applications,100,5,,,,
+7,C,open_ended,What is encryption?,Encryption transforms readable data into an encoded form using a method or key to help prevent unauthorized access.,,readable data;encoded form;unauthorized access,100,5,,,,
+8,C,open_ended,What is artificial intelligence?,Artificial intelligence is the field of creating systems that can perform tasks that normally require human intelligence.,,intelligence;computer systems;human tasks,100,5,,,,
+9,C,open_ended,What is a programming language?,A programming language is a formal language used to write instructions that a computer can execute.,,formal language;instructions;computer,100,5,,,,
+10,C,open_ended,What is a computer network?,A computer network is a group of connected devices that communicate and share resources with each other.,,connected devices;communication;resource sharing,100,5,,,,
+11,C,open_ended,What is an IP address?,An IP address is a numerical address used to identify a device on a network and enable communication.,,numerical address;device;network;communication,100,5,,,,
+12,C,open_ended,What is a web browser?,A web browser is software used to access and display websites and web pages on the internet.,,software;websites;internet;web pages,100,5,,,,
+13,C,open_ended,What is an API?,An API is a set of rules and interfaces that allows different software applications to communicate with each other.,,rules;interfaces;software communication,100,5,,,,
+14,C,open_ended,What is data structure?,A data structure is a way of organizing and storing data so it can be accessed and processed efficiently.,,organizing data;storing data;efficient access,100,5,,,,
+15,D,open_ended,What is software testing?,Software testing is the process of evaluating software to find defects and verify that it meets requirements.,,software evaluation;defects;requirements,100,10,,,,
+16,D,open_ended,What is version control?,Version control is a system that records changes to files over time and helps developers manage and collaborate on code.,,records changes;files;collaboration;code,100,10,,,,
+17,A,mcq,Which data structure follows the LIFO principle?,A stack follows Last In First Out.,,stack;LIFO,100,2,Queue,Stack,Array,Linked List
+18,A,mcq,Which language is commonly used for data analysis?,Python is commonly used for data analysis.,,Python;data analysis,100,2,HTML,CSS,Python,Java
+19,A,mcq,Which protocol is used to securely transfer web pages?,HTTPS is used to securely transfer web pages using encryption.,,HTTPS;secure transfer;encryption,100,2,HTTP,FTP,HTTPS,SMTP
+20,A,mcq,Which component is known as the brain of a computer?,The CPU is commonly called the brain of a computer because it processes instructions.,,CPU;processor;instructions,100,2,RAM,CPU,SSD,Monitor
+21,A,mcq,Which one is a relational database management system?,MySQL is a relational database management system.,,MySQL;relational database,100,2,HTML,MySQL,Python,Git
+22,A,mcq,What does CPU stand for?,CPU stands for Central Processing Unit.,,Central Processing Unit;CPU,100,2,Central Program Utility,Central Processing Unit,Computer Processing User,Control Processing Unit
+23,A,mcq,Which technology is used to style web pages?,CSS is used to style and design the appearance of web pages.,,CSS;web styling,100,2,Python,CSS,SQL,Java
+24,A,mcq,Which device is primarily used to connect different networks?,A router connects different networks and forwards data between them.,,router;networks;forward data,100,2,Keyboard,Monitor,Router,Printer
+25,A,mcq,Which storage is volatile memory?,RAM is volatile memory because its contents are lost when power is turned off.,,RAM;volatile memory;power,100,2,SSD,ROM,RAM,HDD
+26,A,mcq,Which symbol is commonly used for a single-line comment in Python?,The hash symbol is used for a single-line comment in Python.,,hash;comment;Python,100,2,//,#,/*,--27,A,mcq,Which language is used with Flask?,Python,,,100,2.0,Python,HTML,CSS,SQL
+27,A,mcq,What does CPU stand for?,Central Processing Unit,,,100,2.0,Computer Processing Unit,Central Processing Unit,Central Program Utility,Computer Primary Unit

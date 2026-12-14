@@ -1,0 +1,11 @@
+id,question_type,question,reference_answer,student_answer,key_concepts,expected_score
+21,open_ended,What is cloud computing?,Cloud computing provides computing resources over the internet.,Cloud computing means storing files only on my local computer without using the internet.,computing resources;internet;remote services,100
+22,open_ended,What is an algorithm?,An algorithm is a finite sequence of steps used to solve a problem.,An algorithm is a programming language used to design websites.,finite steps;ordered instructions;problem solving,100
+23,open_ended,What is a database?,A database is an organized collection of data that can be stored accessed and managed.,A database is a place where data cannot be stored or retrieved.,organized data;storage;retrieval,100
+24,open_ended,What is encryption?,Encryption transforms readable data into an encoded form to help prevent unauthorized access.,Encryption permanently deletes information so nobody can read it.,readable data;encoded form;unauthorized access,100
+25,open_ended,What is machine learning?,Machine learning uses data to identify patterns and make predictions.,Machine learning means manually writing every rule without using data.,data;patterns;predictions,100
+26,mcq,Which data structure follows FIFO?,A queue follows First In First Out.,Stack,,0
+27,mcq,Which language is commonly used for data analysis?,Python is commonly used for data analysis.,Java,,0
+28,mcq,Which technology protects data by converting it into coded form?,Encryption converts data into an encoded form.,Encryption,,100
+29,mcq,Which software manages computer hardware and applications?,An operating system manages computer hardware and software resources.,Operating System,,100
+30,mcq,What is used to structure content on a web page?,HTML is used to structure web page content.,CSS,,0

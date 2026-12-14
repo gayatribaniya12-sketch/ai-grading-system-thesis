@@ -1,0 +1,5 @@
+﻿test,expected_answer_type,student_answer,existing_ai_percentage,qwen_percentage,qwen_feedback
+1,Correct,Cloud computing provides storage and computing services through the internet.,94,80.0,"The student's answer is mostly correct, but it lacks the term 'processing' which is a key component of cloud computing. The answer is clear and relevant to the concept of cloud computing."
+2,Partially correct,Cloud computing lets people save files online.,57,30.0,"The student answer is close to the reference answer but lacks specific details about computing resources and the internet. It only mentions saving files online, which is a part of cloud computing but not comprehensive."
+3,Incorrect,Cloud computing is a type of physical computer monitor.,6,20.0,"The student's answer is incorrect and irrelevant. They have confused a physical computer monitor with cloud computing, which is about using internet resources for computing. They have not provided any relevant information about computing resources, internet, or storage."
+4,Empty,,0,0.0,No answer was provided.

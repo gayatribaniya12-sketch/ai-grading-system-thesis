@@ -1,0 +1,836 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professor Dashboard | AI Automated Grading</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --primary: #5141ad;
+  --primary-light: #f0edff;
+  --text: #202942;
+  --muted: #69758a;
+  --border: #e4e8f0;
+  --bg: #f5f7fc;
+  --green: #13845b;
+  --orange: #b66a12;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { text-decoration: none; }
+
+.top {
+  background: linear-gradient(120deg, #20254f, #5846bb);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand h1 { margin: 0; font-size: 22px; }
+.brand p { margin: 6px 0 0; font-size: 13px; opacity: .8; }
+
+.top-link {
+  border: 1px solid #ffffff70;
+  padding: 10px 14px;
+  color: white;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+
+.layout {
+  max-width: 1450px;
+  margin: 25px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+}
+
+.side, .card, .stat {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #172b4d08;
+}
+
+.side {
+  padding: 18px;
+  height: max-content;
+  position: sticky;
+  top: 15px;
+}
+
+.side h3 { margin: 4px 0 16px; }
+
+.nav {
+  display: block;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 9px;
+  color: #47516a;
+  font-size: 14px;
+}
+
+.nav:hover, .nav.active {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.main { min-width: 0; }
+
+.welcome {
+  background: linear-gradient(120deg, #5141ad, #826be2);
+  color: white;
+  border-radius: 16px;
+  padding: 27px;
+  margin-bottom: 20px;
+}
+
+.welcome h2 { margin: 0 0 9px; font-size: 25px; }
+.welcome p { margin: 0; line-height: 1.6; opacity: .9; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat { padding: 17px; min-width: 0; }
+.stat small { color: var(--muted); }
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: var(--primary);
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.stat .sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.card { padding: 22px; margin-bottom: 20px; }
+.card h2 { font-size: 19px; margin: 0 0 7px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.group {
+  background: #f8f7ff;
+  border: 1px solid #e7e1ff;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.group .name { color: var(--primary); font-weight: bold; }
+.group strong { display: block; font-size: 23px; margin: 8px 0; }
+.group small { color: var(--muted); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+input, select, textarea {
+  font: inherit;
+  font-size: 13px;
+  padding: 11px 12px;
+  border: 1px solid #d8deea;
+  border-radius: 9px;
+  background: white;
+  color: var(--text);
+  min-width: 0;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #c8bfff;
+  border-color: var(--primary);
+}
+
+.search { flex: 1 1 220px; }
+.filter { flex: 0 1 165px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #47516a;
+}
+
+.field small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.full { grid-column: 1 / -1; }
+textarea { resize: vertical; min-height: 90px; }
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 850px;
+}
+
+th, td {
+  text-align: left;
+  padding: 13px;
+  border-bottom: 1px solid #edf0f5;
+  vertical-align: top;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+th {
+  background: #f7f8fc;
+  color: #47516a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbff; }
+td strong { color: #28366b; }
+
+.badge {
+  display: inline-block;
+  background: #eeebff;
+  color: #5141ad;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-done {
+  background: #e5f7ed;
+  color: #137448;
+}
+
+.status-pending {
+  background: #fff2d9;
+  color: #8a590b;
+}
+
+.answer {
+  min-width: 180px;
+  max-width: 320px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  background: #f7f8fc;
+  border-radius: 9px;
+  padding: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 15px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.btn:hover { opacity: .9; }
+
+.btn-secondary {
+  background: #edf0f6;
+  color: #344054;
+}
+
+.notice {
+  padding: 13px 15px;
+  background: #f0edff;
+  border: 1px solid #e1dbff;
+  color: #44368e;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 22px;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  color: #7b8495;
+  font-size: 12px;
+  padding: 8px 15px 30px;
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  .side { position: static; }
+  .side nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .top { padding: 17px; }
+  .brand h1 { font-size: 17px; }
+  .layout { padding: 0 12px; margin-top: 15px; }
+  .card { padding: 15px; }
+  .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .welcome { padding: 20px; }
+  .welcome h2 { font-size: 21px; }
+  .form-grid, .options-grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>AI Automated Grading System</h1>
+    <p>Professor Dashboard · Examination Management</p>
+  </div>
+  <a class="top-link" href="{{ url_for('home') }}">Switch Portal ↗</a>
+</header>
+
+<div class="layout">
+
+  <aside class="side">
+    <h3>Professor Menu</h3>
+    <nav>
+      <a class="nav active" href="#dashboard">🏠 Dashboard</a>
+      <a class="nav" href="#results">📊 Student Results</a>
+      <a class="nav" href="#questions">📚 Question Bank</a>
+      <a class="nav" href="#add-question">➕ Add Question</a>
+      <a class="nav" href="#ai">🤖 AI Evaluation</a>
+      <a class="nav" href="{{ url_for('professor_reset') }}"
+         onclick="return confirm('Reset results stored in this browser session?')">
+         ↻ Reset Attempt
+      </a>
+    </nav>
+    <div class="notice">
+      <strong>Professor view</strong><br>
+      Review submitted answers and AI-generated scores. Review grades before treating them as final.
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="welcome" id="dashboard">
+      <h2>Welcome, Professor!</h2>
+      <p>Monitor examination progress, inspect student answers, and manage the question bank.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <small>Total Questions</small>
+        <strong>{{ summary.total_questions }}</strong>
+        <span class="sub">Questions in the question bank</span>
+      </div>
+      <div class="stat">
+        <small>Total Exam Marks</small>
+        <strong>{{ summary.total_possible }}</strong>
+        <span class="sub">Total marks across all questions</span>
+      </div>
+      <div class="stat">
+        <small>Questions Answered</small>
+        <strong>{{ summary.answered }} / {{ summary.total_questions }}</strong>
+        <span class="sub">Current browser session</span>
+      </div>
+      <div class="stat">
+        <small>Marks Awarded</small>
+        <strong>{{ summary.total_awarded }}</strong>
+        <span class="sub">Current attempt only</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Examination Overview</h2>
+          <p class="muted">Question and score distribution across Groups A–D.</p>
+        </div>
+      </div>
+
+      <div class="groups">
+        {% for g in ['A', 'B', 'C', 'D'] %}
+        <div class="group">
+          <span class="name">Group {{ g }}</span>
+          <strong>{{ summary.groups[g].awarded }} / {{ summary.groups[g].possible }}</strong>
+          <small>{{ summary.groups[g].questions }} questions</small>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- STUDENT RESULTS -->
+    <section class="card" id="results">
+      <div class="section-head">
+        <div>
+          <h2>Student Performance & AI Grading Review</h2>
+          <p class="muted">Search answers, predicted scores, and unanswered questions.</p>
+        </div>
+        <button class="btn btn-secondary" type="button" onclick="resetResultFilters()">Clear filters</button>
+      </div>
+
+      <div class="toolbar">
+        <input id="resultSearch" class="search" type="search"
+               placeholder="Search question, group, answer, or score...">
+        <select id="resultGroup" class="filter">
+          <option value="">All groups</option>
+          <option value="A">Group A</option>
+          <option value="B">Group B</option>
+          <option value="C">Group C</option>
+          <option value="D">Group D</option>
+        </select>
+        <select id="resultType" class="filter">
+          <option value="">All question types</option>
+          <option value="mcq">MCQ</option>
+          <option value="open_ended">Open-Ended</option>
+        </select>
+        <select id="resultStatus" class="filter">
+          <option value="">All statuses</option>
+          <option value="submitted">Submitted</option>
+          <option value="pending">Not submitted</option>
+        </select>
+      </div>
+
+      <p class="muted" id="resultCount" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table id="resultTable">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Group</th>
+              <th>Type</th>
+              <th>Submission</th>
+              <th>AI Score</th>
+              <th>Marks Awarded</th>
+              <th>Student Answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for q in questions %}
+              {% set ns = namespace(found=None) %}
+              {% for r in results %}
+                {% if r.question_id|string == q.id|string %}
+                  {% set ns.found = r %}
+                {% endif %}
+              {% endfor %}
+              <tr class="result-row"
+                  data-group="{{ q.group }}"
+                  data-type="{{ q.question_type }}"
+                  data-status="{{ 'submitted' if ns.found else 'pending' }}"
+                  data-search="{{ (q.id|string ~ ' ' ~ q.group ~ ' ' ~ q.question_type ~ ' ' ~ q.question ~ ' ' ~ (ns.found.student_answer if ns.found else '') ~ ' ' ~ (ns.found.ai_score|string if ns.found else '') ~ ' ' ~ (ns.found.awarded_marks|string if ns.found else ''))|lower }}">
+                <td><strong>Q{{ q.id }}</strong><div>{{ q.question }}</div></td>
+                <td><span class="badge">{{ q.group }}</span></td>
+                <td>{{ 'MCQ' if q.question_type == 'mcq' else 'Open-Ended' }}</td>
+                <td>
+                  {% if ns.found %}
+                    <span class="badge status-done">Submitted</span>
+                  {% else %}
+                    <span class="badge status-pending">Pending</span>
+                  {% endif %}
+                </td>
+                <td>{% if ns.found %}<strong>{{ ns.found.ai_score }}/100</strong>{% else %}—{% endif %}</td>
+                <td>
+                  {% if ns.found %}
+                    <strong>{{ ns.found.awarded_marks }} / {{ q.marks }}</strong>
+                  {% else %}
+                    — / {{ q.marks }}
+                  {% endif %}
+                </td>
+                <td class="answer">
+                  {% if ns.found %}
+                    {{ ns.found.student_answer }}
+                  {% else %}
+                    <span class="muted">No answer submitted</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="resultEmpty">No results match your search or filters.</div>
+
+      <div class="notice">
+        <strong>Grading note:</strong> AI scores are predictions. Review open-ended answers before confirming final grades.
+      </div>
+    </section>
+
+    <!-- ADD NEW QUESTION FORM -->
+    <section class="card" id="add-question">
+      <div class="section-head">
+        <div>
+          <h2>Add New Question</h2>
+          <p class="muted">Create an MCQ or open-ended question and save it to the question bank.</p>
+        </div>
+      </div>
+
+      <form action="{{ url_for('add_question') }}" method="POST">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="question">Question text *</label>
+            <textarea id="question" name="question" required
+                      placeholder="Enter the complete question here..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="group">Question group *</label>
+            <select id="group" name="group" required>
+              <option value="A">Group A</option>
+              <option value="B">Group B</option>
+              <option value="C">Group C</option>
+              <option value="D">Group D</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="question_type">Question type *</label>
+            <select id="question_type" name="question_type" required>
+              <option value="mcq">Multiple Choice (MCQ)</option>
+              <option value="open_ended">Open-Ended</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="marks">Marks *</label>
+            <input id="marks" name="marks" type="number"
+                   min="0.5" step="0.5" required placeholder="e.g. 2, 5, 10">
+          </div>
+
+          <div class="field full" id="mcqOptions">
+            <label>Multiple-choice options *</label>
+            <div class="options-grid">
+              <div class="field">
+                <label for="option_a">Option A *</label>
+                <input id="option_a" name="option_a" placeholder="Option A">
+              </div>
+              <div class="field">
+                <label for="option_b">Option B *</label>
+                <input id="option_b" name="option_b" placeholder="Option B">
+              </div>
+              <div class="field">
+                <label for="option_c">Option C *</label>
+                <input id="option_c" name="option_c" placeholder="Option C">
+              </div>
+              <div class="field">
+                <label for="option_d">Option D *</label>
+                <input id="option_d" name="option_d" placeholder="Option D">
+              </div>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="reference_answer">Correct answer / reference answer *</label>
+            <input id="reference_answer" name="reference_answer" required
+                   placeholder="For MCQ enter A, B, C, or D; for open-ended enter the model answer.">
+            <small>For MCQs, enter the correct option letter or its exact text. For open-ended questions, enter a reference answer.</small>
+          </div>
+
+          <div class="field full" id="keyConceptsField">
+            <label for="key_concepts">Key concepts</label>
+            <textarea id="key_concepts" name="key_concepts"
+                      placeholder="Enter important concepts separated by commas, e.g. data, network, security"></textarea>
+            <small>Used by the open-ended grading engine to help assess student responses.</small>
+          </div>
+
+          <div class="field full">
+            <button class="btn" type="submit"
+                    onclick="return confirm('Save this new question to the question bank?')">
+              + Save Question
+            </button>
+          </div>
+
+        </div>
+      </form>
+
+      <div class="notice">
+        New questions are appended to <strong>dataset.csv</strong>. Keep a backup of your dataset before making major changes.
+      </div>
+    </section>
+
+    <!-- QUESTION BANK -->
+    <section class="card" id="questions">
+      <div class="section-head">
+        <div>
+          <h2>Question Bank</h2>
+          <p class="muted">View question text, marks, reference answers, concepts, and MCQ choices.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="questionSearch" class="search" type="search"
+               placeholder="Search question, answer, or concept...">
+        <select id="questionGroup" class="filter">
+          <option value="">All groups</option>
+          <option value="A">Group A</option>
+          <option value="B">Group B</option>
+          <option value="C">Group C</option>
+          <option value="D">Group D</option>
+        </select>
+        <select id="questionType" class="filter">
+          <option value="">All types</option>
+          <option value="mcq">MCQ</option>
+          <option value="open_ended">Open-Ended</option>
+        </select>
+      </div>
+
+      <p class="muted" id="questionCount" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table id="questionTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Group</th>
+              <th>Type</th>
+              <th>Marks</th>
+              <th>Question</th>
+              <th>Options</th>
+              <th>Correct / Reference Answer</th>
+              <th>Key Concepts</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for q in questions %}
+            <tr class="question-row"
+                data-group="{{ q.group }}"
+                data-type="{{ q.question_type }}"
+                data-search="{{ (q.id|string ~ ' ' ~ q.group ~ ' ' ~ q.question_type ~ ' ' ~ q.question ~ ' ' ~ q.reference_answer ~ ' ' ~ q.key_concepts ~ ' ' ~ q.option_a ~ ' ' ~ q.option_b ~ ' ' ~ q.option_c ~ ' ' ~ q.option_d)|lower }}">
+              <td><strong>Q{{ q.id }}</strong></td>
+              <td><span class="badge">{{ q.group }}</span></td>
+              <td>{{ 'MCQ' if q.question_type == 'mcq' else 'Open-Ended' }}</td>
+              <td><strong>{{ q.marks }}</strong></td>
+              <td>{{ q.question }}</td>
+              <td>
+                {% if q.question_type == 'mcq' %}
+                  <div class="detail">
+                    A. {{ q.option_a }}<br>
+                    B. {{ q.option_b }}<br>
+                    C. {{ q.option_c }}<br>
+                    D. {{ q.option_d }}
+                  </div>
+                {% else %}
+                  <span class="muted">Not applicable</span>
+                {% endif %}
+              </td>
+              <td><div class="detail">{{ q.reference_answer }}</div></td>
+              <td>{{ q.key_concepts.replace(';', ', ') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="questionEmpty">No questions match your search or filters.</div>
+    </section>
+
+    <!-- AI EVALUATION -->
+    <section class="card" id="ai">
+      <h2>AI Evaluation Method</h2>
+      <p class="muted">Review the grading signals used by the current project.</p>
+
+      <div class="detail">
+        <strong>1. Semantic similarity</strong><br>
+        Compares the meaning of a student's open-ended response with the reference answer.
+      </div>
+      <br>
+      <div class="detail">
+        <strong>2. Key concept matching</strong><br>
+        Checks whether important concepts are present in the student's response.
+      </div>
+      <br>
+      <div class="detail">
+        <strong>3. Contradiction detection</strong><br>
+        Contradiction handling depends on the current grading-engine implementation.
+      </div>
+      <br>
+      <div class="detail">
+        <strong>4. Multiple-choice evaluation</strong><br>
+        Checks the selected answer against the correct answer using the MCQ grading function.
+      </div>
+    </section>
+
+    <a class="btn btn-secondary"
+       href="{{ url_for('professor_reset') }}"
+       onclick="return confirm('Reset the current browser-session results?')">
+       Reset Current Attempt
+    </a>
+
+  </main>
+</div>
+
+<footer class="footer">
+  AI Automated Grading System · Professor Portal
+</footer>
+
+<script>
+function applyResultFilters() {
+  const search = document.getElementById("resultSearch").value.toLowerCase().trim();
+  const group = document.getElementById("resultGroup").value;
+  const type = document.getElementById("resultType").value;
+  const status = document.getElementById("resultStatus").value;
+  const rows = document.querySelectorAll(".result-row");
+  let visible = 0;
+
+  rows.forEach(row => {
+    const matches =
+      (!search || row.dataset.search.includes(search)) &&
+      (!group || row.dataset.group === group) &&
+      (!type || row.dataset.type === type) &&
+      (!status || row.dataset.status === status);
+
+    row.style.display = matches ? "" : "none";
+    if (matches) visible++;
+  });
+
+  document.getElementById("resultCount").textContent =
+    "Showing " + visible + " of " + rows.length + " questions";
+  document.getElementById("resultEmpty").style.display =
+    visible ? "none" : "block";
+}
+
+function resetResultFilters() {
+  document.getElementById("resultSearch").value = "";
+  document.getElementById("resultGroup").value = "";
+  document.getElementById("resultType").value = "";
+  document.getElementById("resultStatus").value = "";
+  applyResultFilters();
+}
+
+function applyQuestionFilters() {
+  const search = document.getElementById("questionSearch").value.toLowerCase().trim();
+  const group = document.getElementById("questionGroup").value;
+  const type = document.getElementById("questionType").value;
+  const rows = document.querySelectorAll(".question-row");
+  let visible = 0;
+
+  rows.forEach(row => {
+    const matches =
+      (!search || row.dataset.search.includes(search)) &&
+      (!group || row.dataset.group === group) &&
+      (!type || row.dataset.type === type);
+
+    row.style.display = matches ? "" : "none";
+    if (matches) visible++;
+  });
+
+  document.getElementById("questionCount").textContent =
+    "Showing " + visible + " of " + rows.length + " questions";
+  document.getElementById("questionEmpty").style.display =
+    visible ? "none" : "block";
+}
+
+function updateQuestionTypeFields() {
+  const type = document.getElementById("question_type").value;
+  const isMCQ = type === "mcq";
+
+  document.getElementById("mcqOptions").style.display =
+    isMCQ ? "block" : "none";
+
+  ["option_a", "option_b", "option_c", "option_d"].forEach(id => {
+    const field = document.getElementById(id);
+    field.required = isMCQ;
+    if (!isMCQ) field.value = "";
+  });
+
+  document.getElementById("reference_answer").placeholder = isMCQ
+    ? "Enter A, B, C, D, or the exact text of the correct option."
+    : "Enter the model/reference answer.";
+
+  document.getElementById("keyConceptsField").style.display =
+    isMCQ ? "none" : "flex";
+}
+
+document.getElementById("resultSearch").addEventListener("input", applyResultFilters);
+document.getElementById("resultGroup").addEventListener("change", applyResultFilters);
+document.getElementById("resultType").addEventListener("change", applyResultFilters);
+document.getElementById("resultStatus").addEventListener("change", applyResultFilters);
+
+document.getElementById("questionSearch").addEventListener("input", applyQuestionFilters);
+document.getElementById("questionGroup").addEventListener("change", applyQuestionFilters);
+document.getElementById("questionType").addEventListener("change", applyQuestionFilters);
+
+document.getElementById("question_type").addEventListener("change", updateQuestionTypeFields);
+
+updateQuestionTypeFields();
+applyResultFilters();
+applyQuestionFilters();
+</script>
+
+</body>
+</html>
